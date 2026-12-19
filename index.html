@@ -304,8 +304,15 @@ function switchLanguage() {
 function openEnvelope() {
   if (opened) return;
   opened = true;
+
   document.getElementById("envelope").classList.add("open");
   document.getElementById("hint").style.opacity = "0";
+
+  setTimeout(() => {
+    document.querySelector("main").scrollIntoView({
+      behavior: "smooth"
+    });
+  }, 1200);
 }
 </script>
 </body>
