@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoubeida & Jelmer | Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ivory:#f8f4ec;
+  --paper:#fffdf8;
+  --gold:#b49a6a;
+  --dark:#574b3b;
+  --muted:#897b68;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--ivory);
+  color:var(--dark);
+  font-family:Montserrat,sans-serif;
+  text-align:center;
+}
+.language {
+  position:absolute;
+  top:22px;
+  right:22px;
+  z-index:5;
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--dark);
+  padding:10px 15px;
+  cursor:pointer;
+  letter-spacing:1px;
+}
+header {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:85px 20px 50px;
+  background:radial-gradient(ellipse at center,#fffdf9 0%,#f3ecdf 100%);
+}
+.intro {max-width:650px;width:100%}
+.eyebrow {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:4px;
+  margin-bottom:30px;
+}
+h1 {
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(43px,9vw,76px);
+  font-weight:400;
+  margin:15px 0;
+  color:#806b49;
+}
+.date {
+  font-family:"Cormorant Garamond",serif;
+  font-size:23px;
+  letter-spacing:4px;
+  color:var(--muted);
+  margin:20px 0 35px;
+}
+.envelope {
+  width:min(310px,85vw);
+  height:205px;
+  margin:35px auto 20px;
+  position:relative;
+  cursor:pointer;
+  perspective:900px;
+}
+.envelope-back {
+  position:absolute;
+  inset:0;
+  background:#d9c7a6;
+  border:1px solid #c5ad82;
+}
+.letter {
+  position:absolute;
+  left:8%;
+  width:84%;
+  height:88%;
+  bottom:4%;
+  background:var(--paper);
+  padding:22px 10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  transition:transform 1s .25s;
+  box-shadow:0 2px 8px #8c765522;
+}
+.letter strong {
+  font-family:"Cormorant Garamond",serif;
+  font-size:25px;
+  font-weight:400;
+  color:#9b8053;
+}
+.letter small {font-size:9px;letter-spacing:2px;margin-top:8px}
+.flap {
+  position:absolute;
+  inset:0;
+  background:#cbb58e;
+  clip-path:polygon(0 0,100% 0,50% 58%);
+  transform-origin:top;
+  transition:transform .9s;
+  z-index:3;
+}
+.front {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(145deg,#e7d8bd,#d7c3a0);
+  clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+  z-index:2;
+}
+.seal {
+  position:absolute;
+  z-index:4;
+  top:44%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:43px;
+  height:43px;
+  border-radius:50%;
+  background:#a88c5d;
+  color:#fff9ed;
+  display:grid;
+  place-items:center;
+  font-family:"Cormorant Garamond",serif;
+  font-size:18px;
+  box-shadow:0 2px 8px #6d593044;
+  transition:opacity .4s;
+}
+.envelope.open .flap {transform:rotateX(180deg);z-index:1}
+.envelope.open .letter {transform:translateY(-125px)}
+.envelope.open .seal {opacity:0}
+.hint {
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--muted);
+  margin-top:35px;
+}
+section {
+  padding:90px 20px;
+  max-width:750px;
+  margin:auto;
+}
+.section-title {
+  font-family:"Cormorant Garamond",serif;
+  font-size:38px;
+  font-weight:400;
+  color:#92794f;
+}
+.description {
+  line-height:2;
+  font-size:13px;
+  max-width:520px;
+  margin:25px auto;
+}
+.divider {
+  width:55px;
+  height:1px;
+  background:var(--gold);
+  margin:30px auto;
+}
+.details {
+  background:#eee5d6;
+  padding:65px 20px;
+  margin-top:30px;
+}
+.button {
+  display:inline-block;
+  padding:14px 28px;
+  border:1px solid var(--gold);
+  color:var(--dark);
+  text-decoration:none;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:15px;
+}
+footer {
+  padding:35px 15px;
+  color:var(--muted);
+  font-family:"Cormorant Garamond",serif;
+  font-size:19px;
+}
+[dir="rtl"] {font-family:Amiri,serif}
+[dir="rtl"] .language {right:auto;left:22px}
+[dir="rtl"] .eyebrow,[dir="rtl"] .hint {letter-spacing:0}
+@media(max-width:480px) {
+  .language {top:14px;right:14px;padding:8px 11px}
+  [dir="rtl"] .language {right:auto;left:14px}
+}
+</style>
+</head>
+<body>
+<button class="language" id="language" onclick="switchLanguage()">العربية</button>
+
+<header>
+  <div class="intro">
+    <div class="eyebrow" id="eyebrow">MET LIEFDE NODIGEN WIJ JULLIE UIT</div>
+    <h1>Zoubeida <span style="color:#b49a6a">&</span> Jelmer</h1>
+    <div class="date" id="date">05 · 03 · 2027</div>
+
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+      <div class="envelope-back"></div>
+      <div class="letter">
+        <strong>Zoubeida & Jelmer</strong>
+        <small id="letterDate">SAVE THE DATE</small>
+      </div>
+      <div class="flap"></div>
+      <div class="front"></div>
+      <div class="seal">Z & J</div>
+    </div>
+    <div class="hint" id="hint">DRUK OP DE ENVELOP OM TE OPENEN</div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="section-title" id="welcomeTitle">Een bijzondere dag</div>
+    <div class="divider"></div>
+    <p class="description" id="welcomeText">
+      Met veel liefde en blijdschap nodigen wij jullie uit
+      om samen met ons de mooiste dag van ons leven te vieren.
+      We kijken ernaar uit dit bijzondere moment met jullie te delen.
+    </p>
+  </section>
+
+  <div class="details">
+    <section>
+      <div class="section-title" id="detailsTitle">De details</div>
+      <p class="description" id="detailsText">
+        Vrijdag 5 maart 2027<br>
+        De locatie en het tijdstip volgen binnenkort.
+      </p>
+      <div class="divider"></div>
+      <div class="section-title" id="rsvpTitle">Aanwezig?</div>
+      <p class="description" id="rsvpText">
+        We zouden het fijn vinden als jullie laten weten of jullie erbij zijn.
+      </p>
+      <a class="button" href="#" id="rsvpButton">BEVESTIG JE KOMST</a>
+    </section>
+  </div>
+</main>
+
+<footer id="footer">Met liefde, Zoubeida & Jelmer</footer>
+
+<script>
+let currentLanguage = "nl";
+let opened = false;
+
+const translations = {
+  nl: {
+    button:"العربية",
+    eyebrow:"MET LIEFDE NODIGEN WIJ JULLIE UIT",
+    hint:"DRUK OP DE ENVELOP OM TE OPENEN",
+    letterDate:"SAVE THE DATE",
+    welcomeTitle:"Een bijzondere dag",
+    welcomeText:"Met veel liefde en blijdschap nodigen wij jullie uit om samen met ons de mooiste dag van ons leven te vieren. We kijken ernaar uit dit bijzondere moment met jullie te delen.",
+    detailsTitle:"De details",
+    detailsText:"Vrijdag 5 maart 2027. De locatie en het tijdstip volgen binnenkort.",
+    rsvpTitle:"Aanwezig?",
+    rsvpText:"We zouden het fijn vinden als jullie laten weten of jullie erbij zijn.",
+    rsvpButton:"BEVESTIG JE KOMST",
+    footer:"Met liefde, Zoubeida & Jelmer",
+    direction:"ltr"
+  },
+  ar: {
+    button:"Nederlands",
+    eyebrow:"بكل حب ندعوكم لمشاركتنا فرحتنا",
+    hint:"اضغطوا على الظرف لفتحه",
+    letterDate:"احفظوا التاريخ",
+    welcomeTitle:"يوم مميز",
+    welcomeText:"بكل حب وسعادة ندعوكم للاحتفال معنا بأجمل يوم في حياتنا. يسعدنا أن تشاركونا هذه اللحظة المميزة.",
+    detailsTitle:"تفاصيل المناسبة",
+    detailsText:"الجمعة 5 مارس 2027. سيتم الإعلان عن المكان والوقت قريباً.",
+    rsvpTitle:"هل ستحضرون؟",
+    rsvpText:"يسعدنا إبلاغنا إذا كنتم ستشاركوننا هذا اليوم.",
+    rsvpButton:"تأكيد الحضور",
+    footer:"بكل حب، زبيدة ويلمر",
+    direction:"rtl"
+  }
+};
+
+function switchLanguage() {
+  currentLanguage = currentLanguage === "nl" ? "ar" : "nl";
+  const t = translations[currentLanguage];
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir = t.direction;
+  document.getElementById("language").textContent = t.button;
+  Object.keys(t).forEach(key => {
+    const element = document.getElementById(key);
+    if (element && key !== "button" && key !== "direction") {
+      element.textContent = t[key];
+    }
+  });
+}
+
+function openEnvelope() {
+  if (opened) return;
+  opened = true;
+  document.getElementById("envelope").classList.add("open");
+  document.getElementById("hint").style.opacity = "0";
+}
+</script>
+</body>
+</html>
